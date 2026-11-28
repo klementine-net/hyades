@@ -1,0 +1,143 @@
+/*
+ * The example's own look: plain CSS, nothing from the library (it has none). The colours are
+ * named once here; light and dark follow the system.
+ */
+:root {
+	color-scheme: light dark;
+	--ground: #efeee9;
+	--surface: #ffffff;
+	--ink: #1d1c1a;
+	--ink-quiet: #65635d;
+	--line: #dddbd3;
+	font-family: system-ui, sans-serif;
+	font-size: 15px;
+	line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--ground: #171716;
+		--surface: #272725;
+		--ink: #f2f1ec;
+		--ink-quiet: #a5a39c;
+		--line: #3a3936;
+	}
+}
+
+body {
+	margin: 0;
+	background: var(--ground);
+	color: var(--ink);
+}
+main {
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
+}
+
+/* The row: its tabs share the width and shrink together when there is little of it. */
+.row {
+	display: flex;
+	gap: 2px;
+	padding: 6px 8px;
+	user-select: none;
+}
+.tab {
+	flex: 0 1 180px;
+	min-width: 0;
+	height: 34px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--ink-quiet);
+	font: inherit;
+	text-align: start;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: default;
+	/* A finger on a tab drags the tab, not the page. */
+	touch-action: none;
+}
+.tab:hover {
+	color: var(--ink);
+}
+/* One of a set, so a tab is flat; the one in front stands on the page's surface. */
+.tab[aria-selected='true'] {
+	background: var(--surface);
+	color: var(--ink);
+}
+.tab:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: -2px;
+}
+
+/* While a tab is dragged the others step aside with a short move; the dragged one is at the
+   pointer at once, above them. Let go, every tab is in its place without a move. */
+.row[data-reordering] .tab {
+	transition: transform 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+.row[data-reordering] .tab[data-dragged] {
+	position: relative;
+	z-index: 1;
+	transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.row[data-reordering] .tab {
+		transition: none;
+	}
+}
+
+.panel {
+	flex: 1;
+	margin: 0 8px 8px;
+	padding: 40px max(24px, calc((100% - 34rem) / 2));
+	border-radius: 14px;
+	background: var(--surface);
+}
+.panel:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: -2px;
+}
+h1 {
+	margin: 0 0 12px;
+	font-size: 1.6rem;
+	font-weight: 600;
+	line-height: 1.2;
+}
+h2 {
+	margin: 32px 0 8px;
+	font-size: 1rem;
+	font-weight: 600;
+}
+p {
+	margin: 0;
+	color: var(--ink-quiet);
+}
+kbd {
+	padding: 1px 5px;
+	border: 1px solid var(--line);
+	border-radius: 5px;
+	color: var(--ink);
+	font: inherit;
+	font-size: 0.86em;
+}
+pre {
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	overflow-x: auto;
+	font:
+		0.86rem/1.6 ui-monospace,
+		monospace;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

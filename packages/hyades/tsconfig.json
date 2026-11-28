@@ -1,0 +1,22 @@
+/*
+ * Type-checks the package with its tests. The tests run under Node, so Node's types are in
+ * reach here; `tsconfig.build.json` checks `src` again without them and without the DOM's.
+ * Imports end in `.ts`, so Node runs the tests straight from the source.
+ */
+{
+	"compilerOptions": {
+		"strict": true,
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"target": "esnext",
+		"lib": ["ESNext"],
+		"types": ["node"],
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"rewriteRelativeImportExtensions": true,
+		"erasableSyntaxOnly": true,
+		"skipLibCheck": true,
+		"noEmit": true
+	},
+	"include": ["src", "tests", "eslint.config.js"]
+}

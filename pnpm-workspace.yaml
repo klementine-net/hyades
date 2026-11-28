@@ -1,0 +1,4 @@
+# Hyades: the library, and the examples built on it.
+packages:
+  - 'packages/*'
+  - 'examples/*'

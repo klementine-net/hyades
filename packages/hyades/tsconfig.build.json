@@ -1,0 +1,25 @@
+/*
+ * Builds `dist` from `src` alone: JavaScript and its types. Neither the DOM's types nor
+ * Node's are in reach here (`lib`, `types`), so the library compiles only as long as it draws
+ * nothing and asks nothing of where it runs. Imports end in `.ts`; the build rewrites them to
+ * `.js`.
+ */
+{
+	"compilerOptions": {
+		"strict": true,
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"target": "ES2022",
+		"lib": ["ES2022"],
+		"types": [],
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"rewriteRelativeImportExtensions": true,
+		"erasableSyntaxOnly": true,
+		"skipLibCheck": true,
+		"declaration": true,
+		"rootDir": "src",
+		"outDir": "dist"
+	},
+	"include": ["src"]
+}

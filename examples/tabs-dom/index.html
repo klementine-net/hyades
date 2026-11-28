@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Hyades tabs, in plain DOM</title>
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="./src/style.css" />
+	</head>
+	<body>
+		<main>
+			<div class="row" id="row" role="tablist" aria-label="Pages"></div>
+			<div class="panel" id="panel" role="tabpanel" tabindex="0">
+				<h1 id="title"></h1>
+				<p>
+					Click a tab to bring it to the front. Drag it to another place; <kbd>Esc</kbd> puts it
+					back. With the row in focus, <kbd>←</kbd> and <kbd>→</kbd> step through the tabs, and
+					<kbd>Shift</kbd> with <kbd>←</kbd> or <kbd>→</kbd> moves the tab in front.
+				</p>
+				<h2>The row, as data</h2>
+				<pre id="state"></pre>
+			</div>
+		</main>
+		<!-- a tab's new place, said for whoever does not see the row -->
+		<p class="sr-only" id="said" aria-live="polite"></p>
+		<script type="module" src="./src/main.ts"></script>
+	</body>
+</html>

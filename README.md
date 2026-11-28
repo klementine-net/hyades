@@ -1,0 +1,157 @@
+# Hyades
+
+Headless logic for desktop apps built with [Tauri](https://tauri.app): the rules of the things
+a desktop window is made of, in plain TypeScript. Hyades draws nothing. It keeps no state and
+knows no framework: you keep the state and you build the screen, in whatever your app's pages
+are written with. A Klementine project.
+
+> [!WARNING]
+> **Early development.** Hyades has one tool so far, and it is young. Its API will change
+> between releases without notice, and much of what a desktop app needs is
+> [not there yet](#not-there-yet). Pin the version you install.
+
+## Install
+
+```sh
+npm install @klementine/hyades
+```
+
+Plain TypeScript, shipped as ES modules with their types, with no dependencies. It compiles
+without the DOM's types, so it also runs where there is no window: in a test, a worker, a
+script. `@klementine` is the project's organization on npm.
+
+## The tools
+
+Hyades is a set of small tools, one per job, in one package. Each tool has an import path of
+its own, so an app loads only the tools it imports. (The Hyades are an open cluster of stars
+in Taurus: separate stars that belong together.)
+
+| Tool | Import                    | What                                                                  |
+| ---- | ------------------------- | --------------------------------------------------------------------- |
+| Tabs | `@klementine/hyades/tabs` | a row of tabs as data, and dragging a tab to another place as numbers |
+
+Nothing in the code calls Tauri, so it runs in any page. It is shaped for a Tauri window all
+the same. A tab is dragged with pointer events, not with the browser's own drag and drop: on
+Windows that one does not reach the page while Tauri handles dropped files, which is its
+default.
+
+## Tabs
+
+Two modules behind one import. Everything they offer, case by case:
+[`packages/hyades/README.md`](packages/hyades/README.md).
+
+### The row as data
+
+A `TabList` is `{ tabs, active }`: the tabs in their order, and the id of the one in front. A
+tab is whatever your app says it is, as long as it has an `id`. Every change is a function from
+one state to the next: `activated` brings a tab to the front, `stepped` its neighbour, `moved`
+puts a tab at another place, and `shifted` moves it one place, which is what a key does.
+
+```ts
+import { activated, moved, shifted, stepped, type TabList } from '@klementine/hyades/tabs';
+
+type Tab = { id: string; title: string };
+
+let list: TabList<Tab> = {
+	tabs: [
+		{ id: 'inbox', title: 'Inbox' },
+		{ id: 'notes', title: 'Notes' },
+		{ id: 'files', title: 'Files' }
+	],
+	active: 'inbox'
+};
+
+list = activated(list, 'notes'); // Notes is in front
+list = stepped(list, 1); // its neighbour is: Files (at an end of the row it goes round)
+list = shifted(list, 'files', -1); // Inbox, Files, Notes
+list = moved(list, 'inbox', 2); // Files, Notes, Inbox
+```
+
+The state you hand in is never written to, and a change that changes nothing hands back the
+very same object, so `next === list` says whether there is anything to draw or to save.
+
+### A drag as numbers
+
+Dragging a tab to another place is arithmetic on where the tabs stand and where the pointer
+is. You measure your tabs once, as the pointer goes down, and feed the pointer in as it moves.
+Out comes how far the dragged tab is from its place, which of the others stand aside for it,
+and the place it takes when it is let go, ready for `moved`.
+
+```ts
+import { aside, dragged, moved, pressed, type Box } from '@klementine/hyades/tabs';
+
+// Pointer down on Notes. The row as it stands: where each tab starts, and how long it is.
+const boxes: Box[] = [
+	{ id: 'inbox', start: 0, size: 120 },
+	{ id: 'notes', start: 124, size: 120 },
+	{ id: 'files', start: 248, size: 120 }
+];
+let drag = pressed('notes', 180, boxes);
+
+// Every pointer move.
+drag = dragged(drag, 290);
+drag.moving; // true: a drag now, no longer a press
+drag.offset; // 110: draw Notes this far from its place
+aside(drag); // { files: -124 }: Files steps back by a tab and the gap
+drag.index; // 2: the place Notes takes when it is let go
+
+// Pointer up.
+if (drag.moving) list = moved(list, drag.id, drag.index);
+```
+
+For a row that scrolls, `nudge` says how far to scroll it while the pointer holds a tab near
+one of its ends.
+
+### You build the row
+
+[`examples/tabs-dom`](examples/tabs-dom/src/main.ts) is a row of tabs in plain DOM, with no
+framework, in one file: a click brings a tab to the front, a drag moves it (the tab holds the
+pointer with `setPointerCapture`, and Escape puts it back), the arrow keys step through the
+row, and Shift with an arrow key moves the tab in front. `pnpm dev` runs it.
+
+### Not there yet
+
+What a window's tabs need beyond this, and Hyades does not have yet:
+
+- opening and closing a tab
+- bringing the row back after a restart
+- a keyboard model for the row: which key brings which tab to the front, and where the focus
+  goes
+- a row with more tabs than fit (`nudge` is the only part of it that is here)
+- one page per tab, kept alive behind the others
+
+## This repository
+
+| Folder              | What                                                                            |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `packages/hyades`   | the library, `@klementine/hyades`: one folder per tool under `src`. Start there |
+| `examples/tabs-dom` | a row of tabs in plain DOM on it: the screen is yours to build                  |
+
+## Develop
+
+Node 24 and pnpm 11. Everything in this repository installs from npm.
+
+```sh
+pnpm install
+pnpm dev    # the example, on http://localhost:5193
+pnpm check && pnpm test && pnpm lint
+pnpm build
+```
+
+The example uses the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
+`check` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
+
+## Built with AI
+
+Hyades' code, tests and documentation are written by AI coding agents (Claude Code), directed
+by the project's maintainers.
+
+## Credits
+
+Hyades takes its idea from the [TanStack](https://tanstack.com) libraries: logic without a
+screen, and the screen left to whoever builds on it. It is an independent project, and is not
+affiliated with TanStack or with Tauri.
+
+## Licence
+
+[MIT](LICENSE). Use it, change it, ship it; keep the copyright notice.
