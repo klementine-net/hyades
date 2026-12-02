@@ -32,8 +32,11 @@ this.
   repository (`file:` paths, sibling checkouts): a bare clone must install, build and test.
 - **MIT.** The licence text is `LICENSE` at the root and again in `packages/hyades`, where
   npm packs it; keep the two the same.
-- **Publishing is the maintainer's.** The package is `"private": true` so that it cannot be
-  published by accident: leave that, the version and the registry alone.
+- **Published on npm; publishing is the maintainer's.** He runs `pnpm publish` in
+  `packages/hyades` from his own terminal (npm asks for a browser confirmation). A change for
+  a new version sets `version` in `packages/hyades/package.json` and adds its entry at the
+  top of `packages/hyades/CHANGELOG.md`; the tag `v<version>` is made once it is on npm. A
+  published version cannot be replaced: a fix is the next version.
 - **This repository is public, in the Klementine organization.** No local paths or anything
   private in code, docs or commit messages, and no other products by name.
 - **The docs read as a published library**: an early-development warning where people arrive,

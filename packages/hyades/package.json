@@ -1,7 +1,6 @@
 {
 	"name": "@klementine/hyades",
-	"version": "0.0.0",
-	"private": true,
+	"version": "0.1.0",
 	"type": "module",
 	"license": "MIT",
 	"description": "Headless logic for desktop apps built with Tauri: the rules of what a window is made of, in plain TypeScript. It draws nothing; you build the screen. Tabs are the first tool: a row of tabs as data, and dragging one to another place as numbers.",
