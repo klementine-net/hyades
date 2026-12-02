@@ -156,6 +156,12 @@ What a window's tabs need beyond this, and Hyades does not have yet:
 - a row with more tabs than fit (`nudge` is the only part of it that is here)
 - one page per tab, kept alive behind the others
 
+## The name
+
+The Hyades are a star cluster in the constellation Taurus: separate stars that belong together.
+So are the tools in here, each on its own and all under one name. The brightest stars of the
+cluster are called Theta Tauri and Epsilon Tauri, and that is the nod to Tauri.
+
 ## Built with AI
 
 Hyades' code, tests and documentation are written by AI coding agents (Claude Code), directed

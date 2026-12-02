@@ -23,8 +23,7 @@ script. `@klementine` is the project's organization on npm.
 ## The tools
 
 Hyades is a set of small tools, one per job, in one package. Each tool has an import path of
-its own, so an app loads only the tools it imports. (The Hyades are an open cluster of stars
-in Taurus: separate stars that belong together.)
+its own, so an app loads only the tools it imports.
 
 | Tool | Import                    | What                                                                  |
 | ---- | ------------------------- | --------------------------------------------------------------------- |
@@ -140,6 +139,12 @@ pnpm build
 
 The example uses the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
 `check` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
+
+## The name
+
+The Hyades are a star cluster in the constellation Taurus: separate stars that belong together.
+So are the tools in here, each on its own and all under one name. The brightest stars of the
+cluster are called Theta Tauri and Epsilon Tauri, and that is the nod to Tauri.
 
 ## Built with AI
 
