@@ -73,6 +73,7 @@ output {
 	align-items: center;
 	margin: 8px 0 32px;
 }
+.legend .mark-axis,
 .legend .mark-ink {
 	margin-left: 16px;
 }
@@ -139,6 +140,24 @@ ul.ink {
 	display: inline-block;
 	width: 1.2em;
 }
+/* A logo with lines under it: the logo stands on the frame's axis, the lines under it. */
+.frame.stack {
+	flex-direction: column;
+	gap: 20px;
+}
+.logo {
+	width: 56px;
+	height: 56px;
+	border-radius: 16px;
+	background: var(--ink);
+}
+.lines {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.35;
+	text-align: left;
+}
 .shape {
 	font-size: 64px;
 	line-height: 1;
@@ -147,6 +166,7 @@ ul.ink {
 
 /* The middles, drawn over the box. */
 .mark-box,
+.mark-axis,
 .mark-ink {
 	display: inline-block;
 	width: 10px;
@@ -158,6 +178,10 @@ ul.ink {
 		linear-gradient(var(--mark-box), var(--mark-box)) center / 100% 2px no-repeat,
 		linear-gradient(var(--mark-box), var(--mark-box)) center / 2px 100% no-repeat;
 }
+.mark-axis {
+	width: 1px;
+	background: var(--mark-box);
+}
 .mark-ink {
 	border-radius: 50%;
 	background: var(--mark-ink);
@@ -167,7 +191,13 @@ ul.ink {
 	position: absolute;
 	translate: -50% -50%;
 }
+.frame > .mark-axis {
+	position: absolute;
+	height: 100%;
+	translate: -50% 0;
+}
 body:not(.marks) .frame > .mark-box,
+body:not(.marks) .frame > .mark-axis,
 body:not(.marks) .frame > .mark-ink {
 	display: none;
 }

@@ -7,6 +7,7 @@ import {
 	type Glyph,
 	type Line,
 	type Rgb,
+	type Split,
 	type Weight
 } from '@klementine/hyades/optical';
 
@@ -22,6 +23,11 @@ const ROOM = 16;
 
 // Letters are drawn this many times their size, so a small letter still has pixels to weigh.
 const DETAIL = 4;
+
+// Text is cut into what a reader sees as one letter: an accent written as its own code point
+// stays with its letter, an emoji joined from several stays one.
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const clusters: Split = (text) => Array.from(graphemes.segment(text), (s) => s.segment);
 
 const canvas = document.createElement('canvas');
 const pen = canvas.getContext('2d', { willReadFrequently: true })!;
@@ -42,7 +48,7 @@ function weighLetters(style: CSSStyleDeclaration, lines: Line[]): Map<string, Gl
 	let table = tables.get(font);
 	if (!table) tables.set(font, (table = new Map()));
 	const size = parseFloat(style.fontSize) * DETAIL;
-	for (const char of missing(lines, table)) {
+	for (const char of missing(lines, table, clusters)) {
 		canvas.width = canvas.height = Math.ceil(size * 3);
 		pen.font = fontOf(style, DETAIL);
 		pen.textBaseline = 'alphabetic';
@@ -84,23 +90,23 @@ function contrast(color: string, ground: string): number {
 }
 
 /**
- * Where the ink of a frame's content lies, in the frame's own coordinates (from the top left
- * of its inside). Each text node is cut into lines where the browser broke it.
+ * Where the ink of `content` lies, in its frame's own coordinates (from the top left of the
+ * frame's inside). Each text node is cut into lines where the browser broke it.
  */
-function inkOf(frame: HTMLElement): Weight {
+function inkOf(frame: HTMLElement, content: HTMLElement): Weight {
 	const inside = frame.getBoundingClientRect();
 	const left = inside.left + frame.clientLeft;
 	const top = inside.top + frame.clientTop;
 	const ground = getComputedStyle(frame).backgroundColor;
 	const parts: Weight[] = [];
-	const walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
+	const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
 	const range = document.createRange();
 	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
 		const style = getComputedStyle(node.parentElement!);
 		const lines: Line[] = [];
 		let line: (Line & { right: number; top: number }) | undefined;
 		let at = 0;
-		for (const char of node.textContent ?? '') {
+		for (const char of clusters(node.textContent ?? '')) {
 			range.setStart(node, at);
 			range.setEnd(node, (at += char.length));
 			const rect = range.getClientRects()[0];
@@ -121,14 +127,14 @@ function inkOf(frame: HTMLElement): Weight {
 			line.width = rect.right - left - line.x;
 		}
 		if (!lines.length) continue;
-		const ink = inked(lines, weighLetters(style, lines));
+		const ink = inked(lines, weighLetters(style, lines), clusters);
 		// Quiet text weighs less than ink: its weight times how far it stands out.
 		parts.push({ ...ink, mass: ink.mass * contrast(style.color, ground) });
 	}
 	return combined(parts);
 }
 
-function mark(frame: HTMLElement, kind: 'box' | 'ink', x: number, y: number) {
+function mark(frame: HTMLElement, kind: 'box' | 'axis' | 'ink', x: number, y: number) {
 	let el = frame.querySelector<HTMLElement>(`:scope > .mark-${kind}`);
 	if (!el) {
 		el = document.createElement('span');
@@ -154,7 +160,7 @@ function place() {
 		// Measure where the content stands by measure, then move it.
 		content.style.translate = '';
 		const box = { width: frame.clientWidth, height: frame.clientHeight };
-		const ink = inkOf(frame);
+		const ink = inkOf(frame, content);
 		// Where the content stands, with room around it that the move leaves free.
 		const inside = frame.getBoundingClientRect();
 		const own = content.getBoundingClientRect();
@@ -167,8 +173,12 @@ function place() {
 		const move = frame.classList.contains('optical')
 			? offset(ink, box, pull, bounds)
 			: { x: 0, y: 0 };
+		// Lines under a logo line up with the logo's axis: they move along it only.
+		const alongAxis = frame.dataset.axis === 'x';
+		if (alongAxis) move.y = 0;
 		content.style.translate = `${move.x}px ${move.y}px`;
-		mark(frame, 'box', box.width / 2, box.height / 2);
+		if (alongAxis) mark(frame, 'axis', box.width / 2, 0);
+		else mark(frame, 'box', box.width / 2, box.height / 2);
 		mark(frame, 'ink', ink.x + move.x, ink.y + move.y);
 	}
 }

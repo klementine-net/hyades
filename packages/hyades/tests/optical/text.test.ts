@@ -74,3 +74,20 @@ test('the characters not weighed yet are named once each, and weigh nothing unti
 	// A character beyond one UTF-16 unit is one letter.
 	assert.deepEqual(missing([{ text: 'I😀', x: 0, baseline: 0 }], glyphs), ['😀']);
 });
+
+test('a cluster is one letter when the caller cuts the text into clusters', () => {
+	// é written as e and a combining accent, and weighed as one.
+	const accented = 'e\u0301';
+	const table: Glyphs = new Map([[accented, { advance: 10, ink: { mass: 12, x: 5, y: -6 } }]]);
+	const line = { text: `${accented}${accented}`, x: 0, baseline: 20 };
+	const clusters = (text: string) =>
+		Array.from(
+			new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(text),
+			(s) => s.segment
+		);
+	assert.deepEqual(missing([line], table, clusters), []);
+	assert.deepEqual(inked([line], table, clusters), { mass: 24, x: 10, y: 14 });
+	// Cut by code point, which is what happens unless the caller says, the key never matches.
+	assert.deepEqual(missing([line], table), ['e', '\u0301']);
+	assert.equal(inked([line], table), NONE);
+});

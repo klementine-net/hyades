@@ -6,5 +6,5 @@
  */
 export { block, combined, NONE, shifted, type Weight } from './weight.ts';
 export { weighed, type Pixels, type Rgb } from './pixels.ts';
-export { inked, missing, type Glyph, type Glyphs, type Line } from './text.ts';
+export { inked, missing, type Glyph, type Glyphs, type Line, type Split } from './text.ts';
 export { offset, PULL, type Rect } from './center.ts';

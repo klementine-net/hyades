@@ -5,7 +5,8 @@
 - **Optical middle** (`@klementine/hyades/optical`), the second tool: where a thing's ink lies,
   and the move that makes it look centred in its box. `weighed` weighs pixels (against a
   ground's colour, if given), `inked` weighs laid-out lines from a table of weighed letters
-  (`Glyph`, `Glyphs`, `Line`; `missing` names the letters not weighed yet), `combined`,
+  (`Glyph`, `Glyphs`, `Line`; `missing` names the letters not weighed yet; a `Split` cuts
+  the text into clusters), `combined`,
   `shifted`, `block` and `NONE` work on a `Weight`, and `offset` with `PULL` gives the move, kept inside the box when given where the
   thing stands (`Rect`).
 

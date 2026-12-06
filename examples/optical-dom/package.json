@@ -4,7 +4,7 @@
 	"version": "0.0.1",
 	"type": "module",
 	"license": "MIT",
-	"description": "Hyades' optical tool on plain DOM: a play key, an up key and a star, each centred by measure and by eye side by side, and a block of lines it rightly leaves alone.",
+	"description": "Hyades' optical tool on plain DOM: a play key, an up key, a star and a logo with lines under it, each centred by measure and by eye side by side, and a block of lines alone in a card, centred by measure.",
 	"engines": {
 		"node": ">=24.13.0"
 	},

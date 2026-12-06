@@ -122,15 +122,17 @@ What a window's tabs need beyond this, and Hyades does not have yet:
 
 ## Optical middle
 
-A shape centred in its box by measure does not always look centred: a play triangle carries
-its weight on its flat side, an up triangle at its foot. `@klementine/hyades/optical` says
-where the ink lies and how far to move the shape so that it looks centred. You draw each
-letter once on a canvas of your own and hand in its pixels; after that, any text in that font
-is weighed by addition alone, from where its lines stand. It is for one shape alone in its
-box, not for a block of lines, which is read by its edges. Everything it offers:
+A thing centred in its box by measure does not always look centred: a play triangle carries
+its weight on its flat side, and lines under a logo with the last one short lean away from the
+logo's axis. `@klementine/hyades/optical` says where the ink lies and how far to move the
+thing so that it looks centred. You draw each letter once on a canvas of your own and hand in
+its pixels; after that, any text in that font is weighed by addition alone, from where its
+lines stand. What is centred by its ink and what by its box stays the app's call. Everything
+it offers:
 [`packages/hyades/README.md`](packages/hyades/README.md#optical-middle).
-[`examples/optical-dom`](examples/optical-dom/src/main.ts) sets a play key, an up key and a
-star side by side, centred by measure and by eye.
+[`examples/optical-dom`](examples/optical-dom/src/main.ts) sets a play key, an up key, a
+star and a logo with lines under it side by side, centred by measure and by eye; it runs at
+[klementine-net.github.io/hyades/optical](https://klementine-net.github.io/hyades/optical/).
 
 ## This repository
 
@@ -138,7 +140,7 @@ star side by side, centred by measure and by eye.
 | ---------------------- | ------------------------------------------------------------------------------- |
 | `packages/hyades`      | the library, `@klementine/hyades`: one folder per tool under `src`. Start there |
 | `examples/tabs-dom`    | a row of tabs in plain DOM on it: the screen is yours to build                  |
-| `examples/optical-dom` | the optical middle in plain DOM: the same shapes centred by measure and by eye  |
+| `examples/optical-dom` | the optical middle in plain DOM: the same things centred by measure and by eye  |
 
 ## Develop
 
@@ -151,7 +153,9 @@ pnpm check && pnpm test && pnpm lint
 pnpm build
 ```
 
-The examples use the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
+Every push to `main` puts the examples on GitHub Pages, at
+[klementine-net.github.io/hyades](https://klementine-net.github.io/hyades/)
+(`.github/workflows/pages.yml`). The examples use the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
 `check` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
 
 ## The name

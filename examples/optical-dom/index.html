@@ -11,8 +11,9 @@
 		<main>
 			<h1>Centred by measure, centred by eye</h1>
 			<p class="lead">
-				Each pair holds the same shape in the same key. On the left it is centred by its box; on the
-				right it is moved part of the way towards where its ink lies, so it looks centred.
+				Each pair holds the same thing in the same box. On the left it is centred by its box; on the
+				right it is moved part of the way towards where its ink lies, so it looks centred. Which way
+				suits which thing is the app's to choose.
 			</p>
 			<div class="controls">
 				<label>
@@ -23,6 +24,7 @@
 			</div>
 			<p class="legend">
 				<span class="mark-box" aria-hidden="true"></span> the box’s middle
+				<span class="mark-axis" aria-hidden="true"></span> the logo’s axis
 				<span class="mark-ink" aria-hidden="true"></span> the ink’s middle
 			</p>
 
@@ -69,10 +71,34 @@
 			</section>
 
 			<section class="pair">
-				<h2>Not for a block of lines</h2>
+				<h2>A logo with lines under it</h2>
 				<p class="lead">
-					Lines set from the left are read by their edges, not by their ink: moved towards their
-					heavy side, they only look out of place. Centre them by their box, as here.
+					Under a logo, lines are read against the logo’s axis. With the second line shorter, their
+					ink leans to the left of it; by eye, they are moved towards it, along the line only.
+				</p>
+				<div class="frames">
+					<figure>
+						<div class="frame stack" data-axis="x">
+							<span class="logo" aria-hidden="true"></span>
+							<p class="ink lines">Notes, files, plans and tasks,<br />in one place.</p>
+						</div>
+						<figcaption>by measure</figcaption>
+					</figure>
+					<figure>
+						<div class="frame stack optical" data-axis="x">
+							<span class="logo" aria-hidden="true"></span>
+							<p class="ink lines">Notes, files, plans and tasks,<br />in one place.</p>
+						</div>
+						<figcaption>by eye</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section class="pair">
+				<h2>A block of lines alone in a card</h2>
+				<p class="lead">
+					Alone in a card, lines are read by the room around them, which should be the same on every
+					side. Here the box decides: the app chooses to centre them by measure.
 				</p>
 				<div class="frames single">
 					<figure>
@@ -84,7 +110,7 @@
 								<li><span class="bullet">•</span>Review</li>
 							</ul>
 						</div>
-						<figcaption>by measure, and right so</figcaption>
+						<figcaption>by measure, chosen so</figcaption>
 					</figure>
 				</div>
 			</section>
