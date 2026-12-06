@@ -13,10 +13,10 @@ state and knows no framework: you keep the state and you build the screen.
 Hyades is a set of small tools, one per job. Each has an import path of its own, so an app
 loads only the tools it imports. A tool never imports another.
 
-| Tool                          | Import                       | What                                                                         |
-| ----------------------------- | ---------------------------- | ---------------------------------------------------------------------------- |
-| [Tabs](../tabs/)              | `@klementine/hyades/tabs`    | a row of tabs as data, and dragging a tab to another place as numbers        |
-| [Optical middle](../optical/) | `@klementine/hyades/optical` | where a thing's ink lies, and the move that makes it look centred in its box |
+| Tool                         | Import                       | What                                                                         |
+| ---------------------------- | ---------------------------- | ---------------------------------------------------------------------------- |
+| [Tabs](./tabs/)              | `@klementine/hyades/tabs`    | a row of tabs as data, and dragging a tab to another place as numbers        |
+| [Optical middle](./optical/) | `@klementine/hyades/optical` | where a thing's ink lies, and the move that makes it look centred in its box |
 
 `@klementine/hyades` alone has no entry: a name like `moved` only says what it means beside its
 tool's name.
@@ -46,4 +46,4 @@ The Hyades are a star cluster in the constellation Taurus: separate stars that b
 together. So are the tools in here, each on its own and all under one name. The brightest
 stars of the cluster are called Theta Tauri and Epsilon Tauri, and that is the nod to Tauri.
 
-[Getting started](../start/)
+[Getting started](./start/)
