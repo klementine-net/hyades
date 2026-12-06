@@ -81,6 +81,26 @@ test('a row of one tab, and a tab that is not in the row', () => {
 	assert.equal(dragged(stray, 400), stray);
 });
 
+test('the gap is the one beside the dragged tab', () => {
+	// a stands apart (20 before b), the others 2 apart: a 0–100, b 120–220, c 222–322, d 324–424.
+	const apart: Box[] = [
+		{ id: 'a', start: 0, size: 100 },
+		{ id: 'b', start: 120, size: 100 },
+		{ id: 'c', start: 222, size: 100 },
+		{ id: 'd', start: 324, size: 100 }
+	];
+	assert.equal(pressed('c', 272, apart).gap, 2);
+	// c dragged over d: d steps back to where c stood, by c's length and that gap.
+	assert.deepEqual(aside(dragged(pressed('c', 272, apart), 332)), { d: -102 });
+	// The last tab has no tab after it: the gap before it.
+	assert.equal(pressed('d', 374, apart).gap, 2);
+	assert.equal(pressed('a', 50, apart).gap, 20);
+	// One tab, no gap; a tab that is not in the row keeps the row's first gap.
+	assert.equal(pressed('a', 50, [{ id: 'a', start: 0, size: 100 }]).gap, 0);
+	assert.equal(pressed('gone', 50, apart).gap, 20);
+	assert.equal(pressed('a', 50, []).gap, 0);
+});
+
 test('near an end of a scrolling row the row is nudged along, faster the nearer the end', () => {
 	assert.equal(nudge(500, 0, 1000), 0);
 	assert.equal(nudge(36, 0, 1000), 0);

@@ -23,7 +23,7 @@ export type Drag = {
 	from: number;
 	/** The row as it stood when the pointer went down, in its order. */
 	boxes: Box[];
-	/** The room between two tabs. */
+	/** The room between two tabs: the one after the dragged tab, or before it if it is last. */
 	gap: number;
 	/** The pointer has left the spot it went down on: a drag, no longer a press. */
 	moving: boolean;
@@ -39,16 +39,24 @@ export const SLOP = 5;
 /** The pointer went down on a tab. Nothing moves yet. */
 export function pressed(id: string, at: number, boxes: Box[]): Drag {
 	const own = boxes.findIndex((box) => box.id === id);
-	const next = boxes[1];
 	return {
 		id,
 		from: at,
 		boxes,
-		gap: next ? Math.max(0, next.start - (boxes[0].start + boxes[0].size)) : 0,
+		gap: gapAt(boxes, own),
 		moving: false,
 		offset: 0,
 		index: Math.max(0, own)
 	};
+}
+
+// The room beside the tab at `at`: after it, or before it when it is last. The first tabs to
+// step aside are its neighbours, so one wider gap elsewhere in the row (a tab set apart at its
+// start) no longer throws them off. A tab not in the row takes the first gap.
+function gapAt(boxes: Box[], at: number): number {
+	if (boxes.length < 2) return 0;
+	const i = at === -1 ? 0 : Math.min(at, boxes.length - 2);
+	return Math.max(0, boxes[i + 1].start - (boxes[i].start + boxes[i].size));
 }
 
 /** The pointer is at `at` now. */

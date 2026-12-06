@@ -13,9 +13,13 @@ export function activated<S extends TabList>(state: S, id: string): S {
 		: state;
 }
 
-/** The tab `by` places beside the one in front, going round at the ends. */
+/**
+ * The tab `by` places beside the one in front, going round at the ends. An empty row, or one
+ * whose tab in front is not open, changes nothing.
+ */
 export function stepped<S extends TabList>(state: S, by: -1 | 1): S {
 	const at = state.tabs.findIndex((t) => t.id === state.active);
+	if (at === -1) return state;
 	const next = state.tabs[(at + by + state.tabs.length) % state.tabs.length];
 	return activated(state, next.id);
 }

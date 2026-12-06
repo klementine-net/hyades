@@ -53,12 +53,12 @@ list = shifted(list, 'files', -1); // Inbox, Files, Notes
 list = moved(list, 'inbox', 2); // Files, Notes, Inbox
 ```
 
-| Function                  | What it gives back                                                                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activated(state, id)`    | The row with another tab in front. An id that is not open changes nothing.                                                                        |
-| `stepped(state, by)`      | The row with the tab before (`-1`) or after (`1`) the one in front brought to the front, going round at the ends. The row needs at least one tab. |
-| `moved(state, id, index)` | The row with a tab at another place. `index` counts the row without that tab, and is held within the row. An id that is not open changes nothing. |
-| `shifted(state, id, by)`  | The row with a tab one place nearer its start (`-1`) or its end (`1`): what a key does. At an end of the row the tab stays.                       |
+| Function                  | What it gives back                                                                                                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activated(state, id)`    | The row with another tab in front. An id that is not open changes nothing.                                                                                                              |
+| `stepped(state, by)`      | The row with the tab before (`-1`) or after (`1`) the one in front brought to the front, going round at the ends. An empty row, or one whose tab in front is not open, changes nothing. |
+| `moved(state, id, index)` | The row with a tab at another place. `index` counts the row without that tab, and is held within the row. An id that is not open changes nothing.                                       |
+| `shifted(state, id, by)`  | The row with a tab one place nearer its start (`-1`) or its end (`1`): what a key does. At an end of the row the tab stays.                                                             |
 
 Every one of them is a function from one state to the next. The state you hand in is never
 written to; what else it carries besides `tabs` and `active` is kept. A change that changes
@@ -108,7 +108,8 @@ How a drag behaves:
   on by more than `SLOP`, `moving` is false and nothing is drawn: the press is still a click.
   Once it is a drag it stays one, also back on that spot.
 - **A tab steps aside once the dragged one covers more than half of it**, by the dragged
-  tab's length and the room between two tabs.
+  tab's length and the room beside it (after it, or before it when it is last). The rest of
+  the row is taken to be spaced the same.
 - **The dragged tab never leaves the row**: `offset` stops at the row's two ends.
 - **All positions run along the row**, in the row's own content. A row that is scrolled adds
   how far it is scrolled to where the pointer is on the screen.

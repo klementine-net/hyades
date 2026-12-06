@@ -27,6 +27,15 @@ test('stepping goes to the next or previous tab and round at the ends', () => {
 	assert.equal(stepped(one, 1), one);
 });
 
+test('stepping in an empty row, or from a tab that is not open, changes nothing', () => {
+	const empty: TabList = { tabs: [], active: '' };
+	assert.equal(stepped(empty, 1), empty);
+	assert.equal(stepped(empty, -1), empty);
+	const stray = { ...row('a', 'b', 'c', 'd'), active: 'gone' };
+	assert.equal(stepped(stray, 1), stray);
+	assert.equal(stepped(stray, -1), stray);
+});
+
 test('a tab moves to another place in the row', () => {
 	const state = row('a', 'b', 'c');
 	assert.equal(order(moved(state, 'a', 2)), 'b c a');
