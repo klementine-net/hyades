@@ -143,8 +143,9 @@ if (by) {
 }
 ```
 
-The repository's demo (`examples/demo`) is all of this but the scrolling, in plain DOM, with no
-framework, in one file: [docs.klementine.net/hyades/demo](https://docs.klementine.net/hyades/demo/).
+The demo's row of tabs is all of this but the scrolling, in plain DOM, with no framework, in
+one file of the repository, `examples/demo/src/main.ts`. It runs at
+[docs.klementine.net/hyades/demo](https://docs.klementine.net/hyades/demo/).
 
 ### Not there yet
 
