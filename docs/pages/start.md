@@ -1,3 +1,9 @@
+<script>
+	import { Notice } from '#docs';
+</script>
+
+<Notice />
+
 ## Install
 
 ```sh

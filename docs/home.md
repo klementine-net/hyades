@@ -1,3 +1,7 @@
+<script>
+	import { Notice } from '#docs';
+</script>
+
 ## Start
 
 Install it and import the tool you need, each from its own path. A tool is a handful of
@@ -38,3 +42,11 @@ A window whose row of tabs is Hyades' tabs, with a page behind each tab. One of 
 same things side by side, centred by measure and by eye.
 
 [Open the demo](demo/)
+
+## Where it stands
+
+<Notice />
+
+Written with AI coding agents: the code, the tests and these pages. MIT licensed.
+
+[Introduction](docs/)
