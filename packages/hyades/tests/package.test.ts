@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import * as optical from '../src/optical/index.ts';
 import * as tabs from '../src/tabs/index.ts';
 
 /*
@@ -12,6 +13,10 @@ import * as tabs from '../src/tabs/index.ts';
 // Every tool of the set, with the names its entry offers. A name here is a promise to whoever
 // imports it: add to a list, never rename in it.
 const tools: Record<string, { entry: object; names: string[] }> = {
+	optical: {
+		entry: optical,
+		names: ['NONE', 'PULL', 'block', 'combined', 'inked', 'missing', 'offset', 'shifted', 'weighed']
+	},
 	tabs: {
 		entry: tabs,
 		names: [

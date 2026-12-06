@@ -1,0 +1,26 @@
+{
+	"name": "hyades-example-optical-dom",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"license": "MIT",
+	"description": "Hyades' optical tool on plain DOM: a play key, an up key and a star, each centred by measure and by eye side by side, and a block of lines it rightly leaves alone.",
+	"engines": {
+		"node": ">=24.13.0"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"check": "tsc -p tsconfig.json",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write ."
+	},
+	"dependencies": {
+		"@klementine/hyades": "workspace:*"
+	},
+	"devDependencies": {
+		"@types/node": "^24",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.0"
+	}
+}

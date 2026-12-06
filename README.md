@@ -6,9 +6,9 @@ knows no framework: you keep the state and you build the screen, in whatever you
 are written with. A Klementine project.
 
 > [!WARNING]
-> **Early development.** Hyades has one tool so far, and it is young. Its API will change
+> **Early development.** Hyades has two tools so far, and both are young. Its API will change
 > between releases without notice, and much of what a desktop app needs is
-> [not there yet](#not-there-yet). Pin the version you install.
+> not there yet. Pin the version you install.
 
 ## Install
 
@@ -25,9 +25,10 @@ script. `@klementine` is the project's organization on npm.
 Hyades is a set of small tools, one per job, in one package. Each tool has an import path of
 its own, so an app loads only the tools it imports.
 
-| Tool | Import                    | What                                                                  |
-| ---- | ------------------------- | --------------------------------------------------------------------- |
-| Tabs | `@klementine/hyades/tabs` | a row of tabs as data, and dragging a tab to another place as numbers |
+| Tool           | Import                       | What                                                                         |
+| -------------- | ---------------------------- | ---------------------------------------------------------------------------- |
+| Tabs           | `@klementine/hyades/tabs`    | a row of tabs as data, and dragging a tab to another place as numbers        |
+| Optical middle | `@klementine/hyades/optical` | where a thing's ink lies, and the move that makes it look centred in its box |
 
 Nothing in the code calls Tauri, so it runs in any page. It is shaped for a Tauri window all
 the same. A tab is dragged with pointer events, not with the browser's own drag and drop: on
@@ -119,12 +120,25 @@ What a window's tabs need beyond this, and Hyades does not have yet:
 - a row with more tabs than fit (`nudge` is the only part of it that is here)
 - one page per tab, kept alive behind the others
 
+## Optical middle
+
+A shape centred in its box by measure does not always look centred: a play triangle carries
+its weight on its flat side, an up triangle at its foot. `@klementine/hyades/optical` says
+where the ink lies and how far to move the shape so that it looks centred. You draw each
+letter once on a canvas of your own and hand in its pixels; after that, any text in that font
+is weighed by addition alone, from where its lines stand. It is for one shape alone in its
+box, not for a block of lines, which is read by its edges. Everything it offers:
+[`packages/hyades/README.md`](packages/hyades/README.md#optical-middle).
+[`examples/optical-dom`](examples/optical-dom/src/main.ts) sets a play key, an up key and a
+star side by side, centred by measure and by eye.
+
 ## This repository
 
-| Folder              | What                                                                            |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `packages/hyades`   | the library, `@klementine/hyades`: one folder per tool under `src`. Start there |
-| `examples/tabs-dom` | a row of tabs in plain DOM on it: the screen is yours to build                  |
+| Folder                 | What                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| `packages/hyades`      | the library, `@klementine/hyades`: one folder per tool under `src`. Start there |
+| `examples/tabs-dom`    | a row of tabs in plain DOM on it: the screen is yours to build                  |
+| `examples/optical-dom` | the optical middle in plain DOM: the same shapes centred by measure and by eye  |
 
 ## Develop
 
@@ -132,12 +146,12 @@ Node 24 and pnpm 11. Everything in this repository installs from npm.
 
 ```sh
 pnpm install
-pnpm dev    # the example, on http://localhost:5193
+pnpm dev    # the examples: tabs on http://localhost:5193, the optical middle on :5194
 pnpm check && pnpm test && pnpm lint
 pnpm build
 ```
 
-The example uses the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
+The examples use the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
 `check` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
 
 ## The name

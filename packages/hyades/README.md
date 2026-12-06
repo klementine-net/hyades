@@ -4,9 +4,8 @@ Headless logic for desktop apps built with [Tauri](https://tauri.app): the rules
 a desktop window is made of, in plain TypeScript. Hyades draws nothing. It keeps no state and
 knows no framework: you keep the state and you build the screen. A Klementine project.
 
-> **Early development.** Hyades has one tool so far, and it is young. Its API will change
-> between releases without notice, and much of what a window's tabs need is
-> [not there yet](#not-there-yet). Pin the version you install.
+> **Early development.** Hyades has two tools so far, and both are young. Its API will change
+> between releases without notice, and much of what a window needs is not there yet. Pin the version you install.
 
 ```sh
 npm install @klementine/hyades
@@ -19,9 +18,10 @@ it is shaped for a Tauri window all the same (see [Wiring a drag](#wiring-a-drag
 Hyades is a set of small tools, one per job. Each tool has an import path of its own, so an
 app loads only the tools it imports.
 
-| Tool          | Import                    | What                                                                  |
-| ------------- | ------------------------- | --------------------------------------------------------------------- |
-| [Tabs](#tabs) | `@klementine/hyades/tabs` | a row of tabs as data, and dragging a tab to another place as numbers |
+| Tool                              | Import                       | What                                                                         |
+| --------------------------------- | ---------------------------- | ---------------------------------------------------------------------------- |
+| [Tabs](#tabs)                     | `@klementine/hyades/tabs`    | a row of tabs as data, and dragging a tab to another place as numbers        |
+| [Optical middle](#optical-middle) | `@klementine/hyades/optical` | where a thing's ink lies, and the move that makes it look centred in its box |
 
 ## Tabs
 
@@ -155,6 +155,72 @@ What a window's tabs need beyond this, and Hyades does not have yet:
   goes
 - a row with more tabs than fit (`nudge` is the only part of it that is here)
 - one page per tab, kept alive behind the others
+
+## Optical middle
+
+A shape centred in its box by measure does not always look centred. A play triangle carries
+its weight on its flat side, an up triangle at its foot, a star in its body below its top
+point. The eye puts the middle where the ink is. This tool says where that is, and how far to
+move the shape so that it looks centred.
+
+It reads no screen. You draw each letter once, for one font at one size, on a canvas of your
+own, and hand in its pixels; `weighed` says how much ink they hold and where its middle lies.
+Kept in a table, the letters weigh any text laid out in that font by addition alone: say where
+each line stands (from the DOM, or from a layout library that measures text without it), and
+`inked` adds them up. `offset` turns the ink's middle into the move.
+
+```ts
+import { inked, missing, offset, weighed, type Glyph } from '@klementine/hyades/optical';
+
+const glyphs = new Map<string, Glyph>();
+// A play key: one glyph in a round key of 64 × 64, its pen where the browser put it.
+const lines = [{ text: '▶', x: 18, baseline: 46, width: 28 }];
+
+// Each letter not weighed yet: drawn once, its pixels weighed (here at 4× its size).
+for (const char of missing(lines, glyphs)) {
+	ctx.clearRect(0, 0, 192, 192);
+	ctx.fillText(char, 64, 128); // the pen on the baseline at (64, 128)
+	const ink = weighed(ctx.getImageData(0, 0, 192, 192));
+	glyphs.set(char, {
+		advance: ctx.measureText(char).width / 4,
+		ink: { mass: ink.mass / 16, x: (ink.x - 64) / 4, y: (ink.y - 128) / 4 }
+	});
+}
+
+const ink = inked(lines, glyphs); // { mass, x, y }: where the triangle's ink is, in the key
+const move = offset(ink, { width: 64, height: 64 }); // { x, y }: move the glyph by this
+```
+
+- **Shapes, not blocks.** It is for one thing standing alone in its box: an icon, a glyph, a
+  mark, a single short word. Lines set from one edge (a list, a paragraph, a heading over a
+  line) are read by that edge, and a card around them by the room left on each side, which
+  should be the same all round. Moved towards their heavy side they only look out of place:
+  centre them by their box.
+- **Weights add like masses.** A `Weight` is `{ mass, x, y }`; `combined` balances several,
+  `shifted` moves one, `block` weighs a solid box (an icon or a picture you did not draw as
+  a letter) without its pixels.
+- **Ink is what stands out.** On a transparent ground a pixel weighs its alpha. Given the
+  ground's colour, `weighed` weighs each pixel by how far its lightness is from the ground's,
+  so light ink on a dark ground weighs as dark ink on a light one, and grey ink less.
+- **Part of the way.** The eye settles between the box's middle and the ink's, so `offset`
+  moves `PULL` (0.4) of the way unless you pass another. At 1 the ink's middle sits on the
+  box's, which looks too far.
+- **It stays in its box.** Pass where the shape stands now (a `Rect`, with whatever room
+  around it you want kept free) as the fourth argument, and the move stops at the box's edge.
+- **Kerning, near enough.** A line that says its `width` has the difference to its letters'
+  own advances spread evenly over them.
+
+The repository's `examples/optical-dom` sets a play key, an up key and a star side by side,
+centred by measure and by eye, with the pull on a slider, and under them a list it rightly
+leaves alone.
+
+### Not there yet
+
+- weighing a picture or an SVG in the same pass as the text (`block` stands in for them)
+- letters that change shape beside each other (scripts that join, ligatures): each is weighed
+  alone
+- a model of perception beyond ink against ground: colour, saturation and size weigh only as
+  lightness does
 
 ## The name
 

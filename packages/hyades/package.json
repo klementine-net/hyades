@@ -1,6 +1,6 @@
 {
 	"name": "@klementine/hyades",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"type": "module",
 	"license": "MIT",
 	"description": "Headless logic for desktop apps built with Tauri: the rules of what a window is made of, in plain TypeScript. It draws nothing; you build the screen. Tabs are the first tool: a row of tabs as data, and dragging one to another place as numbers.",
@@ -11,7 +11,9 @@
 		"tabs",
 		"reorder",
 		"drag",
-		"typescript"
+		"typescript",
+		"optical center",
+		"visual weight"
 	],
 	"author": "Simon Lund",
 	"homepage": "https://github.com/klementine-net/hyades#readme",
@@ -38,6 +40,10 @@
 	],
 	"sideEffects": false,
 	"exports": {
+		"./optical": {
+			"types": "./dist/optical/index.d.ts",
+			"default": "./dist/optical/index.js"
+		},
 		"./tabs": {
 			"types": "./dist/tabs/index.d.ts",
 			"default": "./dist/tabs/index.js"
