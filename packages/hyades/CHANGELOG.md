@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-06)
 
 - **Optical middle** (`@klementine/hyades/optical`), the second tool: where a thing's ink lies,
   and the move that makes it look centred in its box. `weighed` weighs pixels (against a
