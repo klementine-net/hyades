@@ -143,8 +143,8 @@ if (by) {
 }
 ```
 
-The repository's `examples/tabs-dom` is all of this but the scrolling, in plain DOM, with no
-framework, in one file.
+The repository's demo (`examples/demo`) is all of this but the scrolling, in plain DOM, with no
+framework, in one file: [docs.klementine.net/hyades/demo](https://docs.klementine.net/hyades/demo/).
 
 ### Not there yet
 
@@ -216,10 +216,10 @@ const move = offset(ink, { width: 64, height: 64 }); // { x, y }: move the glyph
 - **Kerning, near enough.** A line that says its `width` has the difference to its letters'
   own advances spread evenly over them.
 
-The repository's `examples/optical-dom` sets a play key, an up key, a star and a logo with
-lines under it side by side, centred by measure and by eye, with the pull on a slider, and
-under them a list alone in a card, centred by measure. It runs at
-[klementine-net.github.io/hyades/optical](https://klementine-net.github.io/hyades/optical/).
+The demo's page "Optical middle" (`examples/demo`) sets a play key, an up key, a star and a
+logo with lines under it side by side, centred by measure and by eye, with the pull on a
+slider, and under them a list alone in a card, centred by measure. It runs at
+[docs.klementine.net/hyades/demo](https://docs.klementine.net/hyades/demo/).
 
 ### Not there yet
 

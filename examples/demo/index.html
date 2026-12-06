@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Hyades demo</title>
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="./src/style.css" />
+	</head>
+	<body>
+		<main>
+			<div class="row" id="row" role="tablist" aria-label="Pages"></div>
+
+			<section class="panel" id="panel-hyades" role="tabpanel" tabindex="0" hidden>
+				<div class="page">
+					<h1>Hyades</h1>
+					<p>
+						Headless logic for desktop apps: the rules of the parts a window is made of, in plain
+						TypeScript. A tool draws nothing and keeps no state; the app keeps the state, measures
+						and draws. This page is built on two of them.
+					</p>
+					<h2>Tabs</h2>
+					<p>
+						The row above is Hyades' tabs. Click a tab to bring it to the front, drag it to another
+						place, or step through the row with the arrow keys.
+					</p>
+					<h2>Optical middle</h2>
+					<p>
+						The tab <em>Optical middle</em> sets the same things side by side, centred by their box
+						and centred by eye.
+					</p>
+				</div>
+			</section>
+
+			<section class="panel" id="panel-tabs" role="tabpanel" tabindex="0" hidden>
+				<div class="page">
+					<h1>Tabs</h1>
+					<p>
+						Click a tab to bring it to the front. Drag it to another place; <kbd>Esc</kbd> puts it
+						back. With the row in focus, <kbd>←</kbd> and <kbd>→</kbd> step through the tabs, and
+						<kbd>Shift</kbd> with <kbd>←</kbd> or <kbd>→</kbd> moves the tab in front.
+					</p>
+					<h2>The row, as data</h2>
+					<pre id="state"></pre>
+				</div>
+			</section>
+
+			<section class="panel" id="panel-optical" role="tabpanel" tabindex="0" hidden>
+				<div class="page wide">
+					<h1>Centred by measure, centred by eye</h1>
+					<p class="lead">
+						Each pair holds the same thing in the same box. On the left it is centred by its box; on
+						the right it is moved part of the way towards where its ink lies, so it looks centred.
+						Which way suits which thing is the app's to choose.
+					</p>
+					<div class="controls">
+						<label>
+							Pull <input id="pull" type="range" min="0" max="1" step="0.05" value="0.4" />
+							<output id="pull-value">0.40</output>
+						</label>
+						<label><input id="marks" type="checkbox" checked /> Show the middles</label>
+					</div>
+					<p class="legend">
+						<span class="mark-box" aria-hidden="true"></span> the box’s middle
+						<span class="mark-axis" aria-hidden="true"></span> the logo’s axis
+						<span class="mark-ink" aria-hidden="true"></span> the ink’s middle
+					</p>
+
+					<section class="pair">
+						<h2>Play: its weight on its flat side</h2>
+						<div class="frames">
+							<figure>
+								<div class="frame round"><span class="ink shape">▶</span></div>
+								<figcaption>by measure</figcaption>
+							</figure>
+							<figure>
+								<div class="frame round optical"><span class="ink shape">▶</span></div>
+								<figcaption>by eye</figcaption>
+							</figure>
+						</div>
+					</section>
+
+					<section class="pair">
+						<h2>Up: its weight at its foot</h2>
+						<div class="frames">
+							<figure>
+								<div class="frame round"><span class="ink shape">▲</span></div>
+								<figcaption>by measure</figcaption>
+							</figure>
+							<figure>
+								<div class="frame round optical"><span class="ink shape">▲</span></div>
+								<figcaption>by eye</figcaption>
+							</figure>
+						</div>
+					</section>
+
+					<section class="pair">
+						<h2>A star: its points reach higher than its body</h2>
+						<div class="frames">
+							<figure>
+								<div class="frame round"><span class="ink shape">★</span></div>
+								<figcaption>by measure</figcaption>
+							</figure>
+							<figure>
+								<div class="frame round optical"><span class="ink shape">★</span></div>
+								<figcaption>by eye</figcaption>
+							</figure>
+						</div>
+					</section>
+
+					<section class="pair">
+						<h2>A logo with lines under it</h2>
+						<p class="lead">
+							Under a logo, lines are read against the logo’s axis. With the second line shorter,
+							their ink leans to the left of it; by eye, they are moved towards it, along the line
+							only.
+						</p>
+						<div class="frames">
+							<figure>
+								<div class="frame stack" data-axis="x">
+									<span class="logo" aria-hidden="true"></span>
+									<p class="ink lines">Notes, files, plans and tasks,<br />in one place.</p>
+								</div>
+								<figcaption>by measure</figcaption>
+							</figure>
+							<figure>
+								<div class="frame stack optical" data-axis="x">
+									<span class="logo" aria-hidden="true"></span>
+									<p class="ink lines">Notes, files, plans and tasks,<br />in one place.</p>
+								</div>
+								<figcaption>by eye</figcaption>
+							</figure>
+						</div>
+					</section>
+
+					<section class="pair">
+						<h2>A block of lines alone in a card</h2>
+						<p class="lead">
+							Alone in a card, lines are read by the room around them, which should be the same on
+							every side. Here the box decides: the app chooses to centre them by measure.
+						</p>
+						<div class="frames single">
+							<figure>
+								<div class="frame">
+									<ul class="ink">
+										<li><span class="bullet">•</span>Plan the week</li>
+										<li>
+											<span class="bullet">•</span>Write the release notes for the new version
+										</li>
+										<li><span class="bullet">•</span>Call the printer</li>
+										<li><span class="bullet">•</span>Review</li>
+									</ul>
+								</div>
+								<figcaption>by measure, chosen so</figcaption>
+							</figure>
+						</div>
+					</section>
+				</div>
+			</section>
+		</main>
+		<!-- a tab's new place, said for whoever does not see the row -->
+		<p class="sr-only" id="said" aria-live="polite"></p>
+		<script type="module" src="./src/main.ts"></script>
+	</body>
+</html>

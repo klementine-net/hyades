@@ -1,7 +1,9 @@
 /*
- * A row of tabs in plain DOM, on Hyades' tabs (@klementine/hyades/tabs). The library keeps no
- * state and draws nothing, so everything that is seen or touched is in this file: it keeps
- * the row (`list`), measures the tabs, feeds the pointer in, and draws what comes out.
+ * Hyades' demo, in plain DOM: a window whose row of tabs is Hyades' tabs
+ * (@klementine/hyades/tabs), with a page behind each tab. The page "Optical middle" is the
+ * optical tool's (optical.ts). The library keeps no state and draws nothing, so everything that
+ * is seen or touched is here: this file keeps the row (`list`), measures the tabs, feeds the
+ * pointer in, and draws what comes out.
  *
  * Click a tab to bring it to the front. Drag it to another place; Escape puts it back. With
  * the row in focus, the arrow keys step through the tabs, and Shift with an arrow key moves
@@ -19,24 +21,25 @@ import {
 	type Drag,
 	type TabList
 } from '@klementine/hyades/tabs';
+import './optical.ts';
 
-// A tab is whatever the app says it is, as long as it has an id.
+// A tab is whatever the app says it is, as long as it has an id. Here each one has a page,
+// the element `#panel-<id>` of index.html.
 type Tab = { id: string; title: string };
 
 let list: TabList<Tab> = {
 	tabs: [
-		{ id: 'inbox', title: 'Inbox' },
-		{ id: 'notes', title: 'Notes' },
-		{ id: 'calendar', title: 'Calendar' },
-		{ id: 'files', title: 'Files' },
-		{ id: 'settings', title: 'Settings' }
+		{ id: 'hyades', title: 'Hyades' },
+		{ id: 'tabs', title: 'Tabs' },
+		{ id: 'optical', title: 'Optical middle' }
 	],
-	active: 'inbox'
+	active: 'hyades'
 };
 
 const row = document.querySelector<HTMLElement>('#row')!;
-const panel = document.querySelector<HTMLElement>('#panel')!;
-const title = document.querySelector<HTMLElement>('#title')!;
+const panels = new Map(
+	list.tabs.map((tab) => [tab.id, document.querySelector<HTMLElement>(`#panel-${tab.id}`)!])
+);
 const state = document.querySelector<HTMLElement>('#state')!;
 const said = document.querySelector<HTMLElement>('#said')!;
 
@@ -50,8 +53,9 @@ for (const tab of list.tabs) {
 	el.className = 'tab';
 	el.id = `tab-${tab.id}`;
 	el.setAttribute('role', 'tab');
-	el.setAttribute('aria-controls', 'panel');
+	el.setAttribute('aria-controls', `panel-${tab.id}`);
 	el.textContent = tab.title;
+	panels.get(tab.id)!.setAttribute('aria-labelledby', el.id);
 	// Also the click that ends a drag arrives here. It finds its tab in front already, so it
 	// changes nothing; an app whose click does more than this has to tell the two apart.
 	el.addEventListener('click', () => set(activated(list, tab.id)));
@@ -90,9 +94,8 @@ function draw() {
 		el.style.transform = lift ? `translateX(${lift}px)` : '';
 	}
 
-	const front = list.tabs.find((tab) => tab.id === list.active)!;
-	panel.setAttribute('aria-labelledby', `tab-${front.id}`);
-	title.textContent = front.title;
+	// Only the page of the tab in front is shown.
+	for (const [id, panel] of panels) panel.hidden = id !== list.active;
 	state.textContent = [
 		'{',
 		'  tabs: [',

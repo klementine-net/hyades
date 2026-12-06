@@ -3,8 +3,8 @@
 Hyades: headless logic for desktop apps built with Tauri, a Klementine project. A pnpm
 workspace: the library in `packages/hyades` (`@klementine/hyades`), a set of tools with one
 folder per tool under its `src` (tabs are the first: `src/tabs`, imported as
-`@klementine/hyades/tabs`), and the examples built on it in `examples/`. Read README.md, then
-this.
+`@klementine/hyades/tabs`), the demo built on it in `examples/demo`, and its documentation in
+`docs/`. Read README.md, then this.
 
 - **A tool draws nothing.** Plain TypeScript: no DOM, no framework, no Node API, and no
   dependency when it runs. Whoever uses it keeps the state, measures and draws. Two things
@@ -25,9 +25,15 @@ this.
   to them, never rename one or change what a caller sees of it.
 - **Every public function has a test** under `node --test`, in the test file of its module
   (`tests/tabs/list.test.ts` for `src/tabs/list.ts`).
-- **An example is the screen.** It wires a tool to a real row, list or window in as little
-  code as it takes, on the library as it ships (built, from `dist`). Nothing a tool needs
-  lives in an example, and an example's look is its own plain CSS.
+- **The demo is the screen.** One app, `examples/demo`: a window whose row of tabs is the
+  tabs tool, with a page behind each tab, one of them per tool that has something to show. It
+  wires each tool in as little code as it takes, on the library as it ships (built, from
+  `dist`). Nothing a tool needs lives in it, and its look is its own plain CSS. It is also
+  the demo of the documentation site.
+- **`docs/` is the documentation site's**, by the standard of docs.klementine.net: the
+  manifest `docs.json`, a page per tool in `pages/`, the demo as `demo.app`. The site runs the
+  package from npm, so a page shows only what is published; a new tool or a changed name gets
+  its page in the same change.
 - **Everything installs from npm.** No dependency on anything private or outside this
   repository (`file:` paths, sibling checkouts): a bare clone must install, build and test.
 - **MIT.** The licence text is `LICENSE` at the root and again in `packages/hyades`, where

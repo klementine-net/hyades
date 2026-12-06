@@ -5,6 +5,9 @@ a desktop window is made of, in plain TypeScript. Hyades draws nothing. It keeps
 knows no framework: you keep the state and you build the screen, in whatever your app's pages
 are written with. A Klementine project.
 
+**Documentation and demo:** <https://docs.klementine.net/hyades/>, with the demo at
+<https://docs.klementine.net/hyades/demo/>.
+
 > [!WARNING]
 > **Early development.** Hyades has two tools so far, and both are young. Its API will change
 > between releases without notice, and much of what a desktop app needs is
@@ -104,10 +107,11 @@ one of its ends.
 
 ### You build the row
 
-[`examples/tabs-dom`](examples/tabs-dom/src/main.ts) is a row of tabs in plain DOM, with no
-framework, in one file: a click brings a tab to the front, a drag moves it (the tab holds the
-pointer with `setPointerCapture`, and Escape puts it back), the arrow keys step through the
-row, and Shift with an arrow key moves the tab in front. `pnpm dev` runs it.
+The demo's row of tabs ([`examples/demo/src/main.ts`](examples/demo/src/main.ts)) is a row of
+tabs in plain DOM, with no framework, in one file: a click brings a tab to the front, a drag
+moves it (the tab holds the pointer with `setPointerCapture`, and Escape puts it back), the
+arrow keys step through the row, and Shift with an arrow key moves the tab in front. `pnpm dev`
+runs it; it is also at [docs.klementine.net/hyades/demo](https://docs.klementine.net/hyades/demo/).
 
 ### Not there yet
 
@@ -130,17 +134,17 @@ its pixels; after that, any text in that font is weighed by addition alone, from
 lines stand. What is centred by its ink and what by its box stays the app's call. Everything
 it offers:
 [`packages/hyades/README.md`](packages/hyades/README.md#optical-middle).
-[`examples/optical-dom`](examples/optical-dom/src/main.ts) sets a play key, an up key, a
-star and a logo with lines under it side by side, centred by measure and by eye; it runs at
-[klementine-net.github.io/hyades/optical](https://klementine-net.github.io/hyades/optical/).
+The demo's page "Optical middle" ([`examples/demo/src/optical.ts`](examples/demo/src/optical.ts))
+sets a play key, an up key, a star and a logo with lines under it side by side, centred by
+measure and by eye.
 
 ## This repository
 
-| Folder                 | What                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| `packages/hyades`      | the library, `@klementine/hyades`: one folder per tool under `src`. Start there |
-| `examples/tabs-dom`    | a row of tabs in plain DOM on it: the screen is yours to build                  |
-| `examples/optical-dom` | the optical middle in plain DOM: the same things centred by measure and by eye  |
+| Folder            | What                                                                                                           |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| `packages/hyades` | the library, `@klementine/hyades`: one folder per tool under `src`. Start there                                |
+| `examples/demo`   | the demo, in plain DOM on it: a window whose row of tabs is the tabs tool, one of its pages the optical middle |
+| `docs`            | the documentation, as [docs.klementine.net/hyades](https://docs.klementine.net/hyades/) shows it               |
 
 ## Develop
 
@@ -148,14 +152,12 @@ Node 24 and pnpm 11. Everything in this repository installs from npm.
 
 ```sh
 pnpm install
-pnpm dev    # the examples: tabs on http://localhost:5193, the optical middle on :5194
+pnpm dev    # the demo, on http://localhost:5193
 pnpm check && pnpm test && pnpm lint
 pnpm build
 ```
 
-Every push to `main` puts the examples on GitHub Pages, at
-[klementine-net.github.io/hyades](https://klementine-net.github.io/hyades/)
-(`.github/workflows/pages.yml`). The examples use the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
+The demo uses the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
 `check` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
 
 ## The name

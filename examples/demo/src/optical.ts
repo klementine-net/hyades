@@ -12,10 +12,10 @@ import {
 } from '@klementine/hyades/optical';
 
 /*
- * The screen for Hyades' optical tool, in plain DOM. The tool only adds numbers; everything it
- * is handed is found here: each letter drawn once on a canvas and weighed, where the browser
- * laid out each line, and how far each run of text stands out from its ground. Then the
- * content of every `.frame.optical` is moved by what `offset` says.
+ * The page "Optical middle" of the demo: Hyades' optical tool, in plain DOM. The tool only adds
+ * numbers; everything it is handed is found here: each letter drawn once on a canvas and
+ * weighed, where the browser laid out each line, and how far each run of text stands out from
+ * its ground. Then the content of every `.frame.optical` is moved by what `offset` says.
  */
 
 // The least room the move leaves between the content and its frame's edge.
@@ -149,12 +149,15 @@ function mark(frame: HTMLElement, kind: 'box' | 'axis' | 'ink', x: number, y: nu
 const pullInput = document.querySelector<HTMLInputElement>('#pull')!;
 const pullValue = document.querySelector<HTMLOutputElement>('#pull-value')!;
 const marksInput = document.querySelector<HTMLInputElement>('#marks')!;
-const frames = [...document.querySelectorAll<HTMLElement>('.frame')];
+const page = document.querySelector<HTMLElement>('#panel-optical')!;
+const frames = [...page.querySelectorAll<HTMLElement>('.frame')];
 
 function place() {
 	const pull = Number(pullInput.value);
 	pullValue.value = pull.toFixed(2);
-	document.body.classList.toggle('marks', marksInput.checked);
+	page.classList.toggle('marks', marksInput.checked);
+	// Behind another tab the page has no size: it is placed when it comes to the front.
+	if (page.hidden) return;
 	for (const frame of frames) {
 		const content = frame.querySelector<HTMLElement>('.ink')!;
 		// Measure where the content stands by measure, then move it.
@@ -185,6 +188,6 @@ function place() {
 
 pullInput.addEventListener('input', place);
 marksInput.addEventListener('change', place);
-await document.fonts.ready;
-new ResizeObserver(() => place()).observe(document.body);
-place();
+// Placed once the fonts are in, and again whenever the page changes size: also when its tab
+// comes to the front and it is shown.
+void document.fonts.ready.then(() => new ResizeObserver(() => place()).observe(page));

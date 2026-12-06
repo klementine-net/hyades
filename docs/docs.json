@@ -1,0 +1,52 @@
+{
+	"$schema": "https://docs.klementine.net/schema/docs.schema.json",
+	"standard": 1,
+	"name": "hyades",
+	"tagline": "Headless logic for desktop apps built with Tauri.",
+	"description": "Hyades is the rules of the things a desktop window is made of, in plain TypeScript: a row of tabs as data, a tab dragged to another place as numbers, and the optical middle of a shape. It draws nothing and keeps no state; the app keeps the state and builds the screen.",
+	"package": "@klementine/hyades",
+	"repository": "https://github.com/klementine-net/hyades",
+	"license": "MIT",
+	"notice": {
+		"title": "Early development",
+		"text": "Hyades has two tools so far, and both are young. Its API will change between releases without notice, and much of what a window needs is not there yet. It is tested in Node, and its demo in Chrome; nobody has tried it in a real Tauri window, another browser or with a screen reader. Pin the version you install."
+	},
+	"home": {
+		"lead": "The rules of the parts a desktop window is made of, in plain TypeScript, one small tool per job. A tool draws nothing, keeps no state and knows no framework: your app keeps the state, measures and draws.",
+		"start": "start",
+		"sections": "home.md"
+	},
+	"navigation": [
+		{
+			"title": "Start",
+			"pages": [
+				{
+					"path": "",
+					"title": "Introduction",
+					"summary": "What Hyades is, which tools it has, and where it stands."
+				},
+				{
+					"path": "start",
+					"title": "Getting started",
+					"summary": "Installing it, importing a tool, and the shape every tool has."
+				}
+			]
+		},
+		{
+			"title": "Tools",
+			"pages": [
+				{
+					"path": "tabs",
+					"title": "Tabs",
+					"summary": "A row of tabs as data, and dragging a tab to another place as numbers."
+				},
+				{
+					"path": "optical",
+					"title": "Optical middle",
+					"summary": "Where a thing's ink lies, and the move that makes it look centred in its box."
+				}
+			]
+		}
+	],
+	"demo": { "app": "examples/demo" }
+}

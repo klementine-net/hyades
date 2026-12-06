@@ -1,10 +1,10 @@
 {
-	"name": "hyades-example-optical-dom",
+	"name": "hyades-example-demo",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
 	"license": "MIT",
-	"description": "Hyades' optical tool on plain DOM: a play key, an up key, a star and a logo with lines under it, each centred by measure and by eye side by side, and a block of lines alone in a card, centred by measure.",
+	"description": "Hyades' demo in plain DOM, with no framework: a window whose row of tabs is Hyades' tabs, with a page behind each tab, one of them the optical middle: the same things centred by measure and by eye.",
 	"engines": {
 		"node": ">=24.13.0"
 	},
