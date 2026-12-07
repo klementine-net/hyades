@@ -54,7 +54,11 @@ for (const tab of list.tabs) {
 	el.id = `tab-${tab.id}`;
 	el.setAttribute('role', 'tab');
 	el.setAttribute('aria-controls', `panel-${tab.id}`);
-	el.textContent = tab.title;
+	// The title is an element of its own: a long one is cut where the tab ends, and the tab's
+	// shape (style.css) is not cut with it.
+	const title = document.createElement('span');
+	title.textContent = tab.title;
+	el.append(title);
 	panels.get(tab.id)!.setAttribute('aria-labelledby', el.id);
 	// Also the click that ends a drag arrives here. It finds its tab in front already, so it
 	// changes nothing; an app whose click does more than this has to tell the two apart.
