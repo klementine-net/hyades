@@ -5,13 +5,13 @@ a desktop window is made of, in plain TypeScript. Hyades draws nothing. It keeps
 knows no framework: you keep the state and you build the screen, in whatever your app's pages
 are written with. A Klementine project.
 
-**Documentation and demo:** <https://docs.klementine.net/hyades/>, with the demo at
-<https://docs.klementine.net/hyades/demo/>.
-
 > [!WARNING]
 > **Early development.** Hyades has two tools so far, and both are young. Its API will change
 > between releases without notice, and much of what a desktop app needs is
 > not there yet. Pin the version you install.
+
+**Documentation:** <https://docs.klementine.net/hyades/>, with a page for each tool.
+**Demo:** <https://docs.klementine.net/hyades/demo/>.
 
 ## Install
 
@@ -138,13 +138,27 @@ The demo's page "Optical middle" ([`examples/demo/src/optical.ts`](examples/demo
 sets a play key, an up key, a star and a logo with lines under it side by side, centred by
 measure and by eye.
 
+## The name
+
+The Hyades are a star cluster in the constellation Taurus: separate stars that belong together.
+So are the tools in here, each on its own and all under one name. The brightest stars of the
+cluster are called Theta Tauri and Epsilon Tauri, and that is the nod to Tauri.
+
+## Built with AI
+
+Hyades' code, tests and documentation are written by AI coding agents (Claude Code), directed
+by the project's maintainers.
+
 ## This repository
 
 | Folder            | What                                                                                                           |
 | ----------------- | -------------------------------------------------------------------------------------------------------------- |
 | `packages/hyades` | the library, `@klementine/hyades`: one folder per tool under `src`. Start there                                |
 | `examples/demo`   | the demo, in plain DOM on it: a window whose row of tabs is the tabs tool, one of its pages the optical middle |
-| `docs`            | the documentation, as [docs.klementine.net/hyades](https://docs.klementine.net/hyades/) shows it               |
+| `docs`            | the documentation: a page for each tool, shown at docs.klementine.net                                          |
+
+Everything each tool offers, and how a drag is wired:
+[`packages/hyades/README.md`](packages/hyades/README.md).
 
 ## Develop
 
@@ -160,16 +174,9 @@ pnpm build
 The demo uses the library as it ships: built, in `packages/hyades/dist`. `pnpm dev`,
 `check` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
 
-## The name
-
-The Hyades are a star cluster in the constellation Taurus: separate stars that belong together.
-So are the tools in here, each on its own and all under one name. The brightest stars of the
-cluster are called Theta Tauri and Epsilon Tauri, and that is the nod to Tauri.
-
-## Built with AI
-
-Hyades' code, tests and documentation are written by AI coding agents (Claude Code), directed
-by the project's maintainers.
+The documentation is the folder `docs/`: its pages and a manifest, by the standard of
+[docs.klementine.net](https://docs.klementine.net). That site builds and shows them, with the
+demo, from the package as it is on npm.
 
 ## Credits
 
