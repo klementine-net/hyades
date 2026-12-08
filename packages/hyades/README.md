@@ -4,6 +4,9 @@ Headless logic for desktop apps built with [Tauri](https://tauri.app): the rules
 a desktop window is made of, in plain TypeScript. Hyades draws nothing. It keeps no state and
 knows no framework: you keep the state and you build the screen. A Klementine project.
 
+**Documentation and demo:** <https://docs.klementine.net/hyades/>, with the demo at
+<https://docs.klementine.net/hyades/demo/>.
+
 > **Early development.** Hyades has two tools so far, and both are young. Its API will change
 > between releases without notice, and much of what a window needs is not there yet. Pin the version you install.
 
